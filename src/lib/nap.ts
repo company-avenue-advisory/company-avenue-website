@@ -33,36 +33,35 @@ export const ADDRESS = {
   suite: "209",
   building: "Jaina Tower 1",
   area: "District Centre",
-  street: "Professor Joginder Singh Marg",
-  locality: "Janakpuri",
+  locality: "Janakpuri West",
   city: "New Delhi",
   region: "Delhi",
   postalCode: "110058",
   country: "IN",
   countryName: "India",
   /**
-   * WS-10.1: BLOCKED — PRINCIPAL. A public directory carries a different
-   * building and suite (320, Vishal Tower, District Center Kirti Shikar).
-   * The value below is the website's own long-standing address; it governs
-   * every surface until the Principal confirms the canonical version in
-   * writing. Do not reconcile directory listings against it before then.
+   * WS-10.1: CONFIRMED 30 Dec 2026 by the firm (relayed by Anshika Singh,
+   * CAPL). Canonical office address is 209, Jaina Tower 1, District Centre,
+   * Janakpuri West, New Delhi 110058. The "Professor Joginder Singh Marg"
+   * street line has been removed as it is not part of the address, and the
+   * public directory's "320, Vishal Tower" variant is superseded.
    */
-  confirmed: false,
+  confirmed: true,
 } as const;
 
 /** Single display string. Used by the footer, contact page and city pages. */
-export const ADDRESS_LINE = `${ADDRESS.suite}, ${ADDRESS.building}, ${ADDRESS.area}, ${ADDRESS.street}, ${ADDRESS.locality}, ${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.postalCode}, ${ADDRESS.countryName}`;
+export const ADDRESS_LINE = `${ADDRESS.suite}, ${ADDRESS.building}, ${ADDRESS.area}, ${ADDRESS.locality}, ${ADDRESS.city}, ${ADDRESS.region} ${ADDRESS.postalCode}, ${ADDRESS.countryName}`;
 
 /** Schema.org PostalAddress streetAddress — the pre-locality part only. */
-export const STREET_ADDRESS = `${ADDRESS.suite}, ${ADDRESS.building}, ${ADDRESS.area}, ${ADDRESS.street}`;
+export const STREET_ADDRESS = `${ADDRESS.suite}, ${ADDRESS.building}, ${ADDRESS.area}`;
 
 /**
  * Opening hours. The source for both the display string and the schema
  * `openingHoursSpecification`.
  *
- * CONFIRMED 4 Sep 2026: Monday–Saturday, 9:00 AM – 7:00 PM. The website value
- * was already correct; the Google Business Profile was showing 9–8 and is what
- * needs correcting on the GBP side (not a code change).
+ * CONFIRMED 30 Dec 2026 by the firm (relayed by Anshika Singh, CAPL):
+ * Monday–Saturday, 9:00 AM – 8:00 PM. This supersedes the earlier 4 Sep 2026
+ * value of 7:00 PM; the Google Business Profile (9–8) was the correct one.
  */
 export const HOURS = {
   days: [
@@ -74,11 +73,11 @@ export const HOURS = {
     "Saturday",
   ] as string[],
   opens: "09:00",
-  closes: "19:00",
+  closes: "20:00",
   confirmed: true,
 } as const;
 
-export const HOURS_LINE = "Mon – Sat: 9:00 AM – 7:00 PM";
+export const HOURS_LINE = "Mon – Sat: 9:00 AM – 8:00 PM";
 
 /** Contact points. Digits-only variants exist because wa.me rejects "+". */
 export const CONTACT = {
