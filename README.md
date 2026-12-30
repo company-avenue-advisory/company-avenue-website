@@ -172,3 +172,5 @@ Conversion signals available to GTM triggers:
 - WhatsApp / call links carry `data-track="whatsapp"` / `data-track="call"`.
 - `dataLayer` events: `consultation_submit`, `calculator_used`, `verify_used`,
   `whatsapp_click`, `call_click`, `generate_lead`.
+
+<!-- Deploy trigger: 2026-12-30 (publish INC-20A blog post) -->
